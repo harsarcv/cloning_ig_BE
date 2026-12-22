@@ -1,0 +1,30 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "harsa31",
+      "name": "Maiharsa Muara"
+    },
+    {
+      "id": 2,
+      "username": "raehan",
+      "name": "Raehan"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "userId": 1,
+      "caption": "HALO HALO HAI",
+      "photos": [
+        {
+          "id": 1,
+          "url": "/uploads/post-1.jpg"
+        }
+      ],
+      "createdAt": "2026-12-22T08:00:00.000Z"
+    }
+  ],
+  "comments": [],
+  "likes": []
+}
