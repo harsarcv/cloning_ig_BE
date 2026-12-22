@@ -23,6 +23,13 @@
         }
       ],
       "createdAt": "2026-12-22T08:00:00.000Z"
+    },
+    {
+      "id": 1797931965336,
+      "userId": 1,
+      "caption": "Belajar backend menggunakan Express.js",
+      "photos": [],
+      "createdAt": "2026-12-22T09:32:45.336Z"
     }
   ],
   "comments": [],
