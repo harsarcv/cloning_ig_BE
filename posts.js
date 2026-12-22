@@ -58,4 +58,80 @@ router.post("/", (req, res) => {
   });
 });
 
+router.put("/:id", (req, res) => {
+  fs.readFile(dbPath, "utf8", (err, data) => {
+    if (err) {
+      return res.status(500).json({
+        message: "Gagal membaca database",
+      });
+    }
+
+    const database = JSON.parse(data);
+
+    const post = database.posts.find(
+      (item) => item.id === Number(req.params.id),
+    );
+
+    if (!post) {
+      return res.status(404).json({
+        message: "Postingan tidak ditemukan",
+      });
+    }
+
+    post.caption = req.body.caption ?? post.caption;
+    post.photos = req.body.photos ?? post.photos;
+    post.updatedAt = new Date().toISOString();
+
+    fs.writeFile(dbPath, JSON.stringify(database, null, 2), (err) => {
+      if (err) {
+        return res.status(500).json({
+          message: "Gagal memperbarui postingan",
+        });
+      }
+
+      res.status(200).json({
+        message: "Postingan berhasil diperbarui",
+        data: post,
+      });
+    });
+  });
+});
+
+router.delete("/:id", (req, res) => {
+  fs.readFile(dbPath, "utf8", (err, data) => {
+    if (err) {
+      return res.status(500).json({
+        message: "Gagal membaca database",
+      });
+    }
+
+    const database = JSON.parse(data);
+
+    const postIndex = database.posts.findIndex(
+      (item) => item.id === Number(req.params.id),
+    );
+
+    if (postIndex === -1) {
+      return res.status(404).json({
+        message: "Postingan tidak ditemukan",
+      });
+    }
+
+    const deletedPost = database.posts.splice(postIndex, 1)[0];
+
+    fs.writeFile(dbPath, JSON.stringify(database, null, 2), (err) => {
+      if (err) {
+        return res.status(500).json({
+          message: "Gagal menghapus postingan",
+        });
+      }
+
+      res.status(200).json({
+        message: "Postingan berhasil dihapus",
+        data: deletedPost,
+      });
+    });
+  });
+});
+
 module.exports = router;
