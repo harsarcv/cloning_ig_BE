@@ -23,6 +23,33 @@ router.get("/", (req, res) => {
   });
 });
 
+router.get("/:id", (req, res) => {
+  fs.readFile(dbPath, "utf8", (err, data) => {
+    if (err) {
+      return res.status(500).json({
+        message: "Gagal membaca database",
+      });
+    }
+
+    const database = JSON.parse(data);
+
+    const post = database.posts.find(
+      (item) => item.id === Number(req.params.id),
+    );
+
+    if (!post) {
+      return res.status(404).json({
+        message: "Postingan tidak ditemukan",
+      });
+    }
+
+    res.status(200).json({
+      message: "Berhasil mengambil detail postingan",
+      data: post,
+    });
+  });
+});
+
 router.post("/", (req, res) => {
   fs.readFile(dbPath, "utf8", (err, data) => {
     if (err) {
