@@ -61,7 +61,10 @@ router.post("/", (req, res) => {
     const database = JSON.parse(data);
 
     const newPost = {
-      id: Date.now(),
+      id:
+        database.posts.length > 0
+          ? Math.max(...database.posts.map((post) => post.id)) + 1
+          : 1,
       userId: req.body.userId,
       caption: req.body.caption,
       photos: req.body.photos || [],
@@ -105,8 +108,34 @@ router.put("/:id", (req, res) => {
       });
     }
 
-    post.caption = req.body.caption ?? post.caption;
-    post.photos = req.body.photos ?? post.photos;
+    const { caption, photos } = req.body;
+
+    if (caption !== undefined) {
+      if (typeof caption !== "string" || !caption.trim()) {
+        return res.status(400).json({
+          message: "Caption tidak boleh kosong",
+        });
+      }
+
+      post.caption = caption.trim();
+    }
+
+    if (photos !== undefined) {
+      if (!Array.isArray(photos)) {
+        return res.status(400).json({
+          message: "Photos harus berupa array",
+        });
+      }
+
+      post.photos = photos;
+    }
+
+    if (caption === undefined && photos === undefined) {
+      return res.status(400).json({
+        message: "Tidak ada data yang diperbarui",
+      });
+    }
+
     post.updatedAt = new Date().toISOString();
 
     fs.writeFile(dbPath, JSON.stringify(database, null, 2), (err) => {

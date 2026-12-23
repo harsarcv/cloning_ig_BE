@@ -13,13 +13,59 @@
   ],
   "posts": [
     {
-      "id": 1797931965336,
+      "id": 1,
       "userId": 1,
       "caption": "Belajar backend menggunakan Express.js",
       "photos": [],
       "createdAt": "2026-12-22T09:32:45.336Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "caption": "Menikmati hari bersama teman-teman!",
+      "photos": [
+        {
+          "id": 1,
+          "url": "/uploads/post-2-1.jpg"
+        },
+        {
+          "id": 2,
+          "url": "/uploads/post-2-2.jpg"
+        }
+      ],
+      "createdAt": "2026-12-23T02:31:36.712Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "caption": "Menikmati hari bersama teman-teman!",
+      "photos": [
+        {
+          "id": 1,
+          "url": "/uploads/post-2-1.jpg"
+        },
+        {
+          "id": 2,
+          "url": "/uploads/post-2-2.jpg"
+        }
+      ],
+      "createdAt": "2026-12-23T02:32:33.365Z"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "caption": "Menikmati hari bersama HARSASAS!",
+      "photos": [
+        {
+          "id": 1,
+          "url": "/uploads/post-2-1.jpg"
+        },
+        {
+          "id": 2,
+          "url": "/uploads/post-2-2.jpg"
+        }
+      ],
+      "createdAt": "2026-12-23T02:34:39.827Z"
     }
-  ],
-  "comments": [],
-  "likes": []
+  ]
 }
