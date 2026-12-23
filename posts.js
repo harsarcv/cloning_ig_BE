@@ -1,6 +1,7 @@
 const express = require("express");
 const fs = require("fs");
 const path = require("path");
+const upload = require("./upload");
 
 const router = express.Router();
 
@@ -50,7 +51,7 @@ router.get("/:id", (req, res) => {
   });
 });
 
-router.post("/", (req, res) => {
+router.post("/", upload.array("photos", 10), (req, res) => {
   fs.readFile(dbPath, "utf8", (err, data) => {
     if (err) {
       return res.status(500).json({
@@ -60,14 +61,39 @@ router.post("/", (req, res) => {
 
     const database = JSON.parse(data);
 
+    const { userId, caption } = req.body;
+
+    if (!userId || !Number.isInteger(Number(userId))) {
+      return res.status(400).json({
+        message: "User ID wajib diisi dan harus berupa angka",
+      });
+    }
+
+    const user = database.users.find((item) => item.id === Number(userId));
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User tidak ditemukan",
+      });
+    }
+
+    if (!caption || typeof caption !== "string" || !caption.trim()) {
+      return res.status(400).json({
+        message: "Caption wajib diisi",
+      });
+    }
+
     const newPost = {
       id:
         database.posts.length > 0
           ? Math.max(...database.posts.map((post) => post.id)) + 1
           : 1,
-      userId: req.body.userId,
-      caption: req.body.caption,
-      photos: req.body.photos || [],
+      userId: Number(userId),
+      caption: caption.trim(),
+      photos: req.files.map((file, index) => ({
+        id: index + 1,
+        url: `/uploads/${file.filename}`,
+      })),
       createdAt: new Date().toISOString(),
     };
 

@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/harsarcv/cloning_shopee_BE#readme",
   "dependencies": {
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
   }
 }
