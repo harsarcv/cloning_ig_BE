@@ -1,5 +1,5 @@
 {
-  "name": "cloning_shopee_be",
+  "name": "cloning_ig_be",
   "version": "1.0.0",
   "description": "",
   "main": "server.js",
@@ -9,16 +9,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/harsarcv/cloning_shopee_BE.git"
+    "url": "git+https://github.com/harsarcv/cloning_ig_BE.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/harsarcv/cloning_shopee_BE/issues"
+    "url": "https://github.com/harsarcv/cloning_ig_BE/issues"
   },
-  "homepage": "https://github.com/harsarcv/cloning_shopee_BE#readme",
+  "homepage": "https://github.com/harsarcv/cloning_ig_BE#readme",
   "dependencies": {
     "express": "^5.3.0",
     "multer": "^2.5.0"
